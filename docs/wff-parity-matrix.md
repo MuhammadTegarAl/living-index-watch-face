@@ -1,5 +1,7 @@
 # WFF parity — revision 03
 
+Revision 05 adaptive slots: **Requires WFF adaptation / target behavior not yet verified**. Browser layout uses explicit Blank configuration, not data expiry, to choose 0–4 geometry while retaining stable slot IDs. Production needs verified provider-empty/configuration detection and consistent visible bounds/tap regions for each preset. Do not promise arbitrary runtime WFF reflow; explicit count/layout presets are a possible documented fallback. No WFF implementation is generated here.
+
 Revision 04 charging: browser simulation exposes an explicit charging boolean. RANGED_VALUE alone does not convey charging state. A future implementation must use an appropriate native battery/charging data source or provider-supplied icon; parity for arbitrary third-party battery providers is not verified. Low-battery threshold is a design preference (<15%), critical <=5%; state icons remain static in AOD.
 
 ## Reactive complications and prayer integration

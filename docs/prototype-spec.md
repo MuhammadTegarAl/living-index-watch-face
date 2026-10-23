@@ -40,3 +40,17 @@ Two prayer choices share SHORT_TEXT geometry and mosque icon: next scheduled pra
 
 Central ambient masking removed; only glyph-local contrast shadows remain. Battery warning uses an exclamation mark below 15%, critical stroke emphasis at or below 5%, and an olive lightning icon when charging. Charging takes precedence over warning color and remains identifiable in static AOD. Missing/stale data does not assert current charge status. A new simulated charging checkbox controls this fixture; no native battery connection is implied.
 
+# Revision 05 — adaptive layout
+
+Four independent settings slots remain available. Only Blank disables a slot; unavailable/missing/stale providers retain their position. Enabled items pack in configuration order, preserving stable IDs. Settings labels are now Complication 1–4 because positions can move.
+
+| Enabled | Time/date placement | Complications |
+|---|---|---|
+| 0 | Clock y164, 124px type (112px in 12h); date y294 | None; no rules |
+| 1 | Clock y139, 116px (112px in 12h); date y257 | Centered x167/y309, 132×64 |
+| 2 | Same as 1 | x97/237 at y309, 132×64; short central separator |
+| 3 | Clock y128, 112px; date y246 | x60/178/296 at y300, 110×64; 25px values, 24px icons |
+| 4 | Original clock y112/date y226 | Original compact 2×2 at x97/237 and y268/332 |
+
+Geometry is shared by light/dark and AOD. No layout animation runs; mode transitions do not reposition information. AM/PM tracks the clock's vertical shift. Glyph-only contrast protection remains.
+

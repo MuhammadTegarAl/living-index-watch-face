@@ -1,5 +1,11 @@
 # Prototype Instructions
 
+## Durable revision 05 — adaptive complications
+
+- Pack only enabled (non-Blank) slots. Keep their original configuration IDs/order; never discard their settings or reflow for missing/stale data.
+- Zero complications: larger centered clock/date group. One: centered beneath time/date. Two: centered pair. Three: centered compact row. Four: existing 2×2 grid.
+- Apply the same geometry to active/AOD and both themes. Keep 12-hour period clear. No empty separators when no slots are enabled.
+
 ## Durable revision 04
 
 - Apply contrast protection only around text glyphs; no central/radial background overlay. Empty areas beside the date must retain ambient visibility.

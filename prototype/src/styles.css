@@ -789,6 +789,23 @@ select {
 .battery-icon.charging [data-battery-fill] { opacity: .25; }
 .battery-symbol { stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; filter: drop-shadow(0 0 1px var(--face-bg)); }
 .battery-icon.critical svg { stroke-width: 2.5; }
+/* Enabled slots pack in stable configuration order; missing data retains its place. */
+.count-0 .clock { top: 164px; height: 132px; line-height: 132px; font-size: 124px; }
+.watch-face.count-0.format-12h .clock { font-size: 112px; }
+.count-0 .date { top: 294px; }
+.count-0 .period { top: 243px; }
+.count-1 .clock, .count-2 .clock { top: 139px; font-size: 116px; }
+.watch-face.count-1.format-12h .clock, .watch-face.count-2.format-12h .clock { font-size: 112px; }
+.count-1 .date, .count-2 .date { top: 257px; }
+.count-1 .period, .count-2 .period { top: 212px; }
+.count-2 .vertical { top: 323px; height: 36px; }
+.count-3 .clock { top: 128px; }
+.count-3 .date { top: 246px; }
+.count-3 .period { top: 201px; }
+.count-3 .value-row { max-width: 106px; gap: 6px; }
+.count-3 .value { font-size: 25px; }
+.count-3 .long .value { font-size: 20px; }
+.count-3 .icon, .count-3 .icon svg { width: 24px; height: 24px; }
 .heartbeat .icon { animation: heartbeat 1s ease-in-out infinite; }
 .walking .icon { animation: walking .9s ease-in-out infinite; }
 @keyframes heartbeat { 0%, 45%, 100% { transform: scale(1); filter: none; } 15%, 32% { transform: scale(1.13); filter: drop-shadow(0 0 4px var(--accent)); } 24% { transform: scale(1.02); } }

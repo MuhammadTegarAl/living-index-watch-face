@@ -53,3 +53,7 @@ Status: implementation and automated checks passed; final visual matrix incomple
 
 Build and 12 automated tests passed, including 0/5/6/14/15/100% battery boundaries, charging priority, missing/stale suppression, and existing complication/game/clock cases. Removed the canvas mask; text-shadow applies to glyphs only, so date container width cannot occlude adjacent animation. Browser inventory returned no enabled surfaces; no new visual screenshot or visual pass is claimed. Existing screenshots are historical.
 
+# Revision 05 verification
+
+Added coverage for all 16 enabled/disabled combinations, stable slot identity/order, horizontal balance, circular bounds and pairwise non-overlap. Missing/stale/unavailable providers retain geometry. Browser inventory has no enabled surfaces, so the new layouts have not received visual browser verification; earlier captures remain historical.
+

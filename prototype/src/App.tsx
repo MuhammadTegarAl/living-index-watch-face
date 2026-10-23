@@ -402,7 +402,7 @@ export default function App() {
           <fieldset className="slot-settings">
             <legend>Four small essentials</legend>
             <p className="section-help">
-              Each slot is independent. Choose what earns its place.
+              Choose Blank to disable a slot. The face automatically rearranges around 0–4 active complications, in slot order.
             </p>
             {prefs.slots.map((slot, i) => (
               <div className="slot-control" key={i}>
@@ -411,10 +411,10 @@ export default function App() {
                   <label htmlFor={`provider-${i}`}>
                     {
                       [
-                        "Upper left",
-                        "Upper right",
-                        "Lower left",
-                        "Lower right",
+                        "Complication 1",
+                        "Complication 2",
+                        "Complication 3",
+                        "Complication 4",
                       ][i]
                     }
                   </label>
@@ -428,7 +428,7 @@ export default function App() {
                     }
                   >
                     {providers.map((p) => (
-                      <option key={p}>{p}</option>
+                      <option key={p} value={p}>{p === "Blank" ? "Blank / disabled" : p}</option>
                     ))}
                   </select>
                   <label className="sr-only" htmlFor={`condition-${i}`}>

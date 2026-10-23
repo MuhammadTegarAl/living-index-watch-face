@@ -19,6 +19,17 @@ export const conditions = [
 ] as const;
 export type Condition = (typeof conditions)[number];
 export type Slot = { provider: Provider; condition: Condition };
+export function complicationLayout(slots: Slot[]) {
+  const active = slots.map((slot, id) => ({ slot, id })).filter(({slot}) => slot.provider !== "Blank");
+  const positions: Record<number, Array<[number, number, number]>> = {
+    0: [],
+    1: [[167, 309, 132]],
+    2: [[97, 309, 132], [237, 309, 132]],
+    3: [[60, 300, 110], [178, 300, 110], [296, 300, 110]],
+    4: [[97, 268, 132], [237, 268, 132], [97, 332, 132], [237, 332, 132]],
+  };
+  return active.map((item, order) => ({...item, x: positions[active.length][order][0], y: positions[active.length][order][1], width: positions[active.length][order][2]}));
+}
 export type Preferences = {
   theme: "light" | "dark";
   format: "24h" | "12h";

@@ -4,6 +4,7 @@ import {
   dateText,
   getDatum,
   compactText,
+  complicationLayout,
   type Preferences,
   type Slot,
   type Readings,
@@ -28,12 +29,14 @@ function Complication({
   date,
   readings,
   animate,
+  position,
 }: {
   slot: Slot;
   index: number;
   date: Date;
   readings: Readings;
   animate: boolean;
+  position: {x: number; y: number; width: number};
 }) {
   const data = getDatum(slot, date, readings);
   const long = data.text.length > 5;
@@ -41,6 +44,7 @@ function Complication({
     <div
       className={`complication slot-${index} ${long ? "long" : ""} ${data.stale ? "stale" : ""} ${data.caption ? "captioned" : ""} ${animate && data.motion ? data.motion : ""}`}
       data-slot={index}
+      style={{left: position.x, top: position.y, width: position.width}}
       data-type={data.type}
       role="img"
       aria-label={data.label}
@@ -75,6 +79,7 @@ export default function WatchFace({
   readings: Readings;
 }) {
   const aod = prefs.mode === "aod";
+  const layout = complicationLayout(prefs.slots);
   const { time, period } = clockText(date, prefs.format);
   const effectiveTheme = aod ? "dark" : prefs.theme;
   const accent = (
@@ -84,7 +89,8 @@ export default function WatchFace({
   )[prefs.accent];
   return (
     <div
-      className={`watch-face theme-${effectiveTheme} ${aod ? "aod" : "active"} format-${prefs.format}`}
+      className={`watch-face theme-${effectiveTheme} ${aod ? "aod" : "active"} format-${prefs.format} count-${layout.length}`}
+      data-complication-count={layout.length}
       data-testid="watch-face"
       style={{ "--accent": accent } as CSSProperties}
     >
@@ -101,15 +107,15 @@ export default function WatchFace({
       </div>
       {period && <span className="period">{period}</span>}
       <div className="date">{dateText(date, prefs.locale)}</div>
-      {
+      {layout.length > 0 && (
         <div className="complications">
-          <div className="rule horizontal" />
-          <div className="rule vertical" />
-          {prefs.slots.map((slot, index) => (
-            <Complication key={index} slot={slot} index={index} date={date} readings={readings} animate={!aod && !hidden && !reducedMotion} />
+          {layout.length === 4 && <div className="rule horizontal" />}
+          {(layout.length === 2 || layout.length === 4) && <div className="rule vertical" />}
+          {layout.map(({slot, id, ...position}) => (
+            <Complication key={id} slot={slot} index={id} position={position} date={date} readings={readings} animate={!aod && !hidden && !reducedMotion} />
           ))}
         </div>
-      }
+      )}
     </div>
   );
 }

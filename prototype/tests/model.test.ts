@@ -10,7 +10,26 @@ import {
   compactText,
   defaultReadings,
   remainingMinutes,
+  complicationLayout,
+  defaults,
 } from "../src/model.ts";
+test("all 16 enabled-slot combinations pack symmetrically without overlap or lost identity", () => {
+  for(let mask=0;mask<16;mask++) {
+    const slots=defaults.slots.map((slot,id)=> mask & (1<<id) ? slot : {...slot,provider:"Blank" as const});
+    const layout=complicationLayout(slots);
+    assert.deepEqual(layout.map(p=>p.id),slots.map((s,id)=>s.provider === "Blank" ? -1 : id).filter(id=>id>=0));
+    if(layout.length) assert.equal(layout.reduce((sum,p)=>sum+p.x+p.width/2,0)/layout.length,233);
+    for(const p of layout) {
+      assert.ok(p.y>=268);
+      for(const x of [p.x,p.x+p.width]) for(const y of [p.y,p.y+64]) assert.ok(Math.hypot(x-233,y-233)<233);
+      for(const q of layout.filter(q=>q.id!==p.id)) assert.ok(p.x+p.width<=q.x || q.x+q.width<=p.x || p.y+64<=q.y || q.y+64<=p.y);
+    }
+  }
+});
+test("missing, unavailable and stale readings do not reflow enabled slots", () => {
+  const initial=complicationLayout(defaults.slots).map(({id,x,y,width})=>({id,x,y,width}));
+  for(const condition of conditions) assert.deepEqual(complicationLayout(defaults.slots.map(s=>({...s,condition}))).map(({id,x,y,width})=>({id,x,y,width})),initial);
+});
 test("battery alert threshold is strictly below 15 and charging takes priority", () => {
   for (const [battery, state] of [[0,"critical"],[5,"critical"],[6,"low"],[14,"low"],[15,"normal"],[100,"normal"]] as const) {
     const slot = {provider:"Battery",condition:"Normal"} as const;
