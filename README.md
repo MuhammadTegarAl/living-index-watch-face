@@ -2,6 +2,8 @@
 
 A personal Xiaomi Watch 2 watch-face design study and interactive web prototype, inspired by [Built by Tegar](https://builtbytegar.com).
 
+[Open the live prototype](https://muhammadtegaral.github.io/living-index-preview/) · [Hosting and update instructions](docs/hosting.md)
+
 ![Living Index preview](design/previews/revision-03/dark-face.png)
 
 ## Run locally
@@ -29,7 +31,7 @@ pnpm build
 - Five autonomous pixel arcade backgrounds, randomized on simulated wake.
 - Accessible desktop settings and persisted customization preferences.
 
-All readings are simulated. This is a design prototype, not a Wear OS application or production Watch Face Format implementation. GitHub stores the source; no public deployment is configured.
+All readings are simulated. This is a design prototype, not a Wear OS application or production Watch Face Format implementation. Source is private; compiled browser assets are public through GitHub Pages.
 
 ## Project contents
 

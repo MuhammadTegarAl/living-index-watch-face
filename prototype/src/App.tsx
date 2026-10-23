@@ -274,7 +274,7 @@ export default function App() {
               Review selector only. Every wake selects a different random game.
               No gameplay controls.
             </p>
-            <a href="/physical-size-proof.svg" target="_blank">
+            <a href="./physical-size-proof.svg" target="_blank">
               Open printable 100% size proof ↗
             </a>
           </details>
