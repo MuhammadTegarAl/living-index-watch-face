@@ -1,0 +1,26 @@
+{
+  "source": "https://builtbytegar.com/id/",
+  "inspected": "2026-10-22",
+  "colors": {
+    "watchBlack": "#000000",
+    "siteDarkBackground": "#100e0a",
+    "surface": "#19150f",
+    "border": "#382d21",
+    "cream": "#f0e7d9",
+    "secondary": "#b7ac9d",
+    "orange": "#e76f22",
+    "olive": "#8aac55",
+    "amber": "#d49a3a",
+    "siteLightBackground": "#f3efe4"
+  },
+  "typography": {
+    "time": {"family": "Newsreader", "weight": 500, "size": 112, "lineHeight": 120},
+    "aodTime": {"family": "Newsreader", "weight": 400, "size": 112, "lineHeight": 120},
+    "date": {"family": "Manrope", "weight": 500, "size": 24, "lineHeight": 32},
+    "value": {"family": "Manrope", "weight": 600, "size": 28, "lineHeight": 36},
+    "control": {"family": "Manrope", "weight": 500, "size": 26, "lineHeight": 36}
+  },
+  "display": {"width": 466, "height": 466, "clipRadius": 233, "ppi": 326},
+  "spacing": [8, 12, 16],
+  "motion": {"durationSeconds": 24, "keyframesSeconds": [0, 12, 24], "cellSize": 10, "cellATranslationX": [0, 32, 0], "cellBTranslationX": [0, -16, 0], "opacity": [0.65, 0.4, 0.65], "ambientEnabled": false}
+}

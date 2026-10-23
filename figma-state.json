@@ -1,0 +1,23 @@
+{
+  "fileKey": "u0h1iP7UfPWkAw8z03y5l4",
+  "pageId": "0:1",
+  "explorations": "3:39",
+  "finalStates": "4:295",
+  "components": "3:2",
+  "watchVariants": ["4:112", "4:162", "4:213", "4:263"],
+  "prototypeStart": "9:264",
+  "customize": "9:354",
+  "timeFormat": "9:356",
+  "slots": "9:358",
+  "accent": "9:360",
+  "animationPreference": "9:362",
+  "aodPreview": "9:364",
+  "providerPickers": ["9:802", "9:1110", "9:1418", "9:1726"],
+  "motionStudy": "11:1998",
+  "storyboard": "11:2123",
+  "deviceMockup": "11:2410",
+  "handoff": "14:1821",
+  "prototypeLinksChecked": 84,
+  "brokenLinks": 0,
+  "limitations": ["Starter prototype uses example states, not persistent combinations", "Motion video export showed renderer artifacts; native player verification remains", "No wrist-size or device runtime testing"]
+}
