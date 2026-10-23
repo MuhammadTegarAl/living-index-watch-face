@@ -49,3 +49,7 @@ Status: implementation and automated checks passed; final visual matrix incomple
 - Browser controls accepted critical battery, BPM, provider alert and walking changes before session interruption. Do not count these as visually verified states.
 - Browser connection unavailable on continuation (no enabled browser surfaces). Final light/AOD/prayer screenshots and computed animation-state checks remain unverified for revision 03. Earlier revision 02 QA below is historical, not proof of new states.
 
+# Revision 04 verification
+
+Build and 12 automated tests passed, including 0/5/6/14/15/100% battery boundaries, charging priority, missing/stale suppression, and existing complication/game/clock cases. Removed the canvas mask; text-shadow applies to glyphs only, so date container width cannot occlude adjacent animation. Browser inventory returned no enabled surfaces; no new visual screenshot or visual pass is claimed. Existing screenshots are historical.
+

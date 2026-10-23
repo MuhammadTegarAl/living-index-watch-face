@@ -1,5 +1,7 @@
 # WFF parity — revision 03
 
+Revision 04 charging: browser simulation exposes an explicit charging boolean. RANGED_VALUE alone does not convey charging state. A future implementation must use an appropriate native battery/charging data source or provider-supplied icon; parity for arbitrary third-party battery providers is not verified. Low-battery threshold is a design preference (<15%), critical <=5%; state icons remain static in AOD.
+
 ## Reactive complications and prayer integration
 
 | Feature | Classification | Constraint |

@@ -36,3 +36,7 @@ Simulated readings controls expose battery 0–100%, BPM, explicit provider aler
 
 Two prayer choices share SHORT_TEXT geometry and mosque icon: next scheduled prayer (sample ASR 15:20) and current prayer-window remaining time (sample DHUHR 42m, minute countdown, zero floor). The window interpretation is provisional and belongs to the eventual provider; these are not real prayer times. Exactly four slots remain regardless of selected providers.
 
+# Revision 04
+
+Central ambient masking removed; only glyph-local contrast shadows remain. Battery warning uses an exclamation mark below 15%, critical stroke emphasis at or below 5%, and an olive lightning icon when charging. Charging takes precedence over warning color and remains identifiable in static AOD. Missing/stale data does not assert current charge status. A new simulated charging checkbox controls this fixture; no native battery connection is implied.
+

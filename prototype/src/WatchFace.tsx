@@ -49,7 +49,7 @@ function Complication({
       {data.type !== "EMPTY" && (
         <>
           <div className="value-row">
-            {!long && (data.icon === "battery" ? <span className={`icon battery-icon ${data.range !== undefined && data.range <= .05 ? "critical" : data.range !== undefined && data.range <= .2 ? "low" : ""}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4"/>{data.range !== undefined && <rect data-battery-fill={data.range} x="4.5" y="8.5" width={12 * data.range} height="7" rx=".5" fill="currentColor" stroke="none"/>}</svg></span> : <Icon name={data.icon} />)}
+            {!long && (data.icon === "battery" ? <span className={`icon battery-icon ${data.batteryState}`} data-battery-state={data.batteryState} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4"/>{data.range !== undefined && <rect data-battery-fill={data.range} x="4.5" y="8.5" width={12 * data.range} height="7" rx=".5" fill="currentColor" stroke="none"/>}{data.batteryState === "charging" && <path className="battery-symbol" d="M12 7l-4 5h4l-3 5"/>}{(data.batteryState === "low" || data.batteryState === "critical") && <path className="battery-symbol" d="M11 9v3m0 2v.1"/>}</svg></span> : <Icon name={data.icon} />)}
             <span className="value">{compactText(data.text)}</span>
           </div>
           {data.stale && <span className="stale-label">30m ago</span>}

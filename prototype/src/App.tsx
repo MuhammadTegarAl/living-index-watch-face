@@ -457,6 +457,7 @@ export default function App() {
             <summary>Simulated readings</summary>
             <p className="hint">Demo data only. No watch sensors or prayer provider connected.</p>
             <label>Battery · {readings.battery}%<input aria-label="Battery percentage" type="range" min="0" max="100" value={readings.battery} onChange={e=>reading("battery",Number(e.target.value))}/></label>
+            <label className="check-row"><input type="checkbox" checked={readings.charging} onChange={e=>reading("charging",e.target.checked)}/>Battery charging</label>
             <label>Heart rate · {readings.bpm} BPM<input aria-label="Heart rate BPM" type="range" min="40" max="200" value={readings.bpm} onChange={e=>reading("bpm",Number(e.target.value))}/></label>
             <label className="check-row"><input type="checkbox" checked={readings.alert} onChange={e=>reading("alert",e.target.checked)}/>Provider high-BPM alert</label>
             <label className="check-row"><input type="checkbox" checked={readings.walking} onChange={e=>reading("walking",e.target.checked)}/>Walking detected</label>

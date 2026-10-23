@@ -750,7 +750,7 @@ select {
   image-rendering: pixelated;
   opacity: 0.65;
   pointer-events: none;
-  mask-image: radial-gradient(ellipse 185px 148px at 50% 53%, #00000012 55%, #00000045 82%, black 115%);
+  mask-image: none;
 }
 .session-tools {
   display: flex;
@@ -772,7 +772,7 @@ select {
 }
 
 /* Revision 03: a wide ambient field with a quiet information core. */
-.clock, .date, .value-row { text-shadow: 0 0 5px var(--face-bg), 0 0 12px var(--face-bg); }
+.clock, .date, .period, .value, .datum-caption, .stale-label { text-shadow: 0 0 3px var(--face-bg), 0 0 6px var(--face-bg), 0 0 9px var(--face-bg); }
 .complication { height: 64px; width: 132px; }
 .slot-0, .slot-1 { top: 268px; }
 .slot-2, .slot-3 { top: 332px; }
@@ -782,7 +782,12 @@ select {
 .captioned .value-row { transform: translateY(-6px); }
 .battery-icon.low { color: #d49a3a; }
 .theme-light .battery-icon.low { color: #6b7137; }
-.battery-icon.critical { color: var(--accent); }
+.battery-icon.critical { color: #e76f22; }
+.theme-light .battery-icon.critical { color: #b65325; }
+.battery-icon.charging { color: #8aac55; }
+.theme-light .battery-icon.charging { color: #59672f; }
+.battery-icon.charging [data-battery-fill] { opacity: .25; }
+.battery-symbol { stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; filter: drop-shadow(0 0 1px var(--face-bg)); }
 .battery-icon.critical svg { stroke-width: 2.5; }
 .heartbeat .icon { animation: heartbeat 1s ease-in-out infinite; }
 .walking .icon { animation: walking .9s ease-in-out infinite; }

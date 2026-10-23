@@ -11,6 +11,21 @@ import {
   defaultReadings,
   remainingMinutes,
 } from "../src/model.ts";
+test("battery alert threshold is strictly below 15 and charging takes priority", () => {
+  for (const [battery, state] of [[0,"critical"],[5,"critical"],[6,"low"],[14,"low"],[15,"normal"],[100,"normal"]] as const) {
+    const slot = {provider:"Battery",condition:"Normal"} as const;
+    assert.equal(getDatum(slot,new Date(),{...defaultReadings,battery}).batteryState,state);
+    const charging = getDatum(slot,new Date(),{...defaultReadings,battery,charging:true});
+    assert.equal(charging.batteryState,"charging");
+    assert.match(charging.label,/charging/);
+  }
+  for (const condition of ["Stale","Missing data","Unavailable"] as const) {
+    const data=getDatum({provider:"Battery",condition},new Date(),{...defaultReadings,battery:2,charging:true});
+    assert.equal(data.batteryState,"unknown");
+    assert.doesNotMatch(data.label,/charging/);
+  }
+  assert.equal(getDatum({provider:"Battery",condition:"Long value"},new Date(),{...defaultReadings,battery:2}).batteryState,"normal");
+});
 test("battery clamps fill and handles absent or long values", () => {
   for (const n of [-5, 0, 4, 20, 50, 100, 120]) {
     const d = getDatum({provider:"Battery",condition:"Normal"}, new Date(), {...defaultReadings,battery:n});

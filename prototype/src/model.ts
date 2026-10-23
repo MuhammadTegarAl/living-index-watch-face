@@ -85,11 +85,12 @@ export type Datum = {
   label: string;
   stale: boolean;
   range?: number;
+  batteryState?: "normal" | "low" | "critical" | "charging" | "unknown";
   motion?: "heartbeat" | "walking";
   caption?: string;
 };
-export type Readings = { battery: number; bpm: number; alert: boolean; walking: boolean; weather: "clear" | "cloudy" | "rain"; night: boolean; prayerMinutes: number };
-export const defaultReadings: Readings = { battery: 82, bpm: 72, alert: false, walking: false, weather: "clear", night: false, prayerMinutes: 42 };
+export type Readings = { battery: number; charging: boolean; bpm: number; alert: boolean; walking: boolean; weather: "clear" | "cloudy" | "rain"; night: boolean; prayerMinutes: number };
+export const defaultReadings: Readings = { battery: 82, charging: false, bpm: 72, alert: false, walking: false, weather: "clear", night: false, prayerMinutes: 42 };
 export function batteryLevel(value: number) { return Math.max(0, Math.min(100, value)); }
 export function remainingMinutes(deadline: number, now: number) { return Math.max(0, Math.ceil((deadline - now) / 60000)); }
 export function getDatum(slot: Slot, date: Date, readings: Readings = defaultReadings): Datum {
@@ -126,11 +127,14 @@ export function getDatum(slot: Slot, date: Date, readings: Readings = defaultRea
         : slot.condition === "Long value"
           ? long[slot.provider]
           : value;
+  const batteryPercent = slot.condition === "Long value" ? 100 : batteryLevel(readings.battery);
+  const batteryState: Datum["batteryState"] = slot.provider !== "Battery" ? undefined : missing || slot.condition === "Stale" ? "unknown" : readings.charging ? "charging" : batteryPercent <= 5 ? "critical" : batteryPercent < 15 ? "low" : "normal";
   return {
+    batteryState,
     type,
     text,
     icon,
-    label: `${slot.provider}: ${text || "disabled"}${slot.provider === "Heart rate" && !missing ? " beats per minute" : ""}${slot.condition === "Normal" ? "" : `, ${slot.condition}`}`,
+    label: `${slot.provider}: ${text || "disabled"}${batteryState && batteryState !== "normal" && batteryState !== "unknown" ? `, ${batteryState}` : ""}${slot.provider === "Heart rate" && !missing ? " beats per minute" : ""}${slot.condition === "Normal" ? "" : `, ${slot.condition}`}`,
     stale: slot.condition === "Stale",
     range: type === "RANGED_VALUE" && !missing ? (slot.condition === "Long value" ? 1 : batteryLevel(readings.battery) / 100) : undefined,
     motion: !missing && slot.condition !== "Stale" ? slot.provider === "Heart rate" && readings.alert ? "heartbeat" : slot.provider === "Steps" && readings.walking ? "walking" : undefined : undefined,

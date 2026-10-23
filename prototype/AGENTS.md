@@ -1,5 +1,10 @@
 # Prototype Instructions
 
+## Durable revision 04
+
+- Apply contrast protection only around text glyphs; no central/radial background overlay. Empty areas beside the date must retain ambient visibility.
+- Battery alert begins strictly below 15%; 15% is normal. At 5% and below use critical emphasis. Charging uses a lightning symbol and olive color, with priority over low alerts. No new continuous battery animation. Missing/stale data must not imply active charging.
+
 ## Durable revision 03 — 24 October 2026
 
 - Expand arcade across the circular background; keep a quieter region behind primary information.
