@@ -1,0 +1,30 @@
+{
+  "fileKey": "UYyc0jsNrEaMNSluWORfxm",
+  "url": "https://www.figma.com/design/UYyc0jsNrEaMNSluWORfxm",
+  "updated": "2026-10-24",
+  "sourceRevision": "466e235",
+  "components": 77,
+  "watchVariants": 30,
+  "variables": 39,
+  "textStyles": 9,
+  "missingFonts": [],
+  "requiredSections": 7,
+  "actualPages": 3,
+  "verified": [
+    "native editable typography",
+    "466x466 circle and clipping",
+    "0–4 enabled slot layouts",
+    "active/AOD 12h and 24h",
+    "light/dark palette bindings",
+    "battery/heart icon separation",
+    "native vector arcade snapshots",
+    "foundation and handoff readability"
+  ],
+  "limitations": [
+    "Newsreader optical-size axis unavailable in Figma",
+    "Figma navigation linked but Present not browser-tested",
+    "No fresh revision05 browser screenshot; source geometry reference",
+    "Physical watch and WFF parity not tested",
+    "Schematic device mockup"
+  ]
+}

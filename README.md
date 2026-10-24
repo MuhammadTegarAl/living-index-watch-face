@@ -4,6 +4,8 @@ A personal Xiaomi Watch 2 watch-face design study and interactive web prototype,
 
 [Open the live prototype](https://muhammadtegaral.github.io/living-index-preview/) · [Hosting and update instructions](docs/hosting.md)
 
+[Open the editable Figma design system](https://www.figma.com/design/UYyc0jsNrEaMNSluWORfxm?node-id=5-659) · [Phase 3 handoff and QA limits](docs/figma-handoff.md) · [Final design specification](docs/final-design-spec.md)
+
 ![Living Index preview](design/previews/revision-03/dark-face.png)
 
 ## Run locally

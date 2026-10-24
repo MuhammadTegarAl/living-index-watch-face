@@ -1,4 +1,6 @@
-# WFF parity — revision 03
+# WFF parity — Phase 3 handoff, approved prototype revision 05
+
+Updated 24 October 2026. The native Figma artifact is linked in [figma-handoff.md](figma-handoff.md). Native components and static vector storyboards do not establish production WFF parity. No target WFF version or minimum OS decision is made in this design phase.
 
 Revision 05 adaptive slots: **Requires WFF adaptation / target behavior not yet verified**. Browser layout uses explicit Blank configuration, not data expiry, to choose 0–4 geometry while retaining stable slot IDs. Production needs verified provider-empty/configuration detection and consistent visible bounds/tap regions for each preset. Do not promise arbitrary runtime WFF reflow; explicit count/layout presets are a possible documented fallback. No WFF implementation is generated here.
 
@@ -18,7 +20,7 @@ Revision 04 charging: browser simulation exposes an explicit charging boolean. R
 
 Android supports time-dependent complication text such as TimeDifferenceComplicationText so a provider can supply countdown text without minute-by-minute service polling. See [official data-source guidance](https://developer.android.com/training/wearables/complications/exposing-data) and [Android's complication data-source overview](https://android-developers.googleblog.com/2025/08/building-complication-data-sources-wear-os.html). Generic providers do not expose arbitrary custom semantic fields to a WFF face. The browser's typed simulation fields are an interaction contract to validate, not a claim of platform support.
 
-Compatible means a documented primitive exists, not that this web prototype has been compiled for the watch. Official references reviewed 23 October 2026.
+Compatible means a documented primitive exists, not that this web prototype has been compiled for the watch. Official complication-slot, ambient and user-configuration references rechecked 24 October 2026.
 
 | Feature | Classification | Treatment |
 |---|---|---|
@@ -46,4 +48,14 @@ Compatible means a documented primitive exists, not that this web prototype has 
 4. [Ambient requirements](https://developer.android.com/training/wearables/wff/ambient)
 5. [Animated images](https://developer.android.com/training/wearables/wff/transform/images)
 
-Stop before Phase 3. Preserve the requested visual behavior; document platform trade-offs before implementation.
+## Figma delivery boundaries
+
+| Feature | Classification | Treatment |
+|---|---|---|
+| Figma native clock/slot components | Prototype and WFF compatible | Editable design primitives; engineering must translate them, not execute Figma components |
+| Figma arcade snapshots | Requires WFF adaptation | Representative vectors; not encoded animated-image assets or seamless production loops |
+| Figma click-through screens | Prototype only | Navigation illustration, no persisted configuration or live provider values |
+| Newsreader optical sizing | Requires WFF adaptation | Figma exposes weight but not the browser optical-size axis; validate packaged font rendering on target |
+| Seven sections across three pages | Prototype only | Figma Starter plan limit; no effect on runtime design |
+
+Stop after the design handoff. Preserve the requested visual behavior; document platform trade-offs before Android/WFF implementation.

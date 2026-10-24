@@ -1,4 +1,4 @@
-# Ambient arcade — revision 03
+# Ambient arcade — approved revision 05 / Phase 3 handoff
 
 This replaces the former two-cell loop at the user's request on 23 October 2026.
 
@@ -23,3 +23,19 @@ AOD and animation Off unmount the canvas and clear its timer. Background tabs an
 The JavaScript gameplay simulation is prototype-only. A realistic visual adaptation is five pre-rendered loops using AnimatedImage/Images, AnimationController and thumbnails, suppressed in ambient. Exact random no-repeat selection on each wake is **not verified** for the target WFF version. Do not silently replace this requirement with a fixed game. A deterministic or user-selected alternative would be a later documented trade-off. No production resource budget or platform version is selected here.
 
 Sources: [homepage](https://builtbytegar.com/id/), [Android animated images](https://developer.android.com/training/wearables/wff/transform/images). Source snapshot: `design/references/homepage-arcade.js`.
+
+## Figma representation
+
+Board `8:357` in [the editable Design file](https://www.figma.com/design/UYyc0jsNrEaMNSluWORfxm?node-id=8-357) contains 15 native vector snapshots: each game at0,60,120 extra logic steps after its warm-up. Source drawing commands are recorded by `design/figma/export-arcade.mjs`, using seed42. Circles/arcs are sampled into vector polygons; these are representative design states, not production sprite exports.
+
+| Game | Snapshot elapsed seconds after warm-up |
+|---|---|
+| Snake | 0 / 11.40 / 22.80 |
+| Pong | 0 / 1.32 / 2.64 |
+| Tetris | 0 / 1.32 / 2.64 |
+| Space Invaders | 0 / 1.44 / 2.88 |
+| Mini Pac-Man | 0 / 10.80 / 21.60 |
+
+Native Figma click navigation demonstrates active → AOD → new active scene, starting at `9:2249`. There is no Figma gameplay engine, continuous ambient animation or randomized selection; the web prototype is the motion reference. Native transitions are instantaneous, matching the approved no-fade AOD switch. Runtime easing is only for reactive CSS icons: heartbeat1s ease-in-out, scale1→1.13 at15% and32%,1.02 at24%, rest1; walking900ms ease-in-out, y1px/−2px and rotation−7°/+7°. AOD must stop these immediately.
+
+WFF adaptation should preserve appearance with pre-rendered clips; clip lengths, frame counts, compression and memory/power budget must be chosen and measured in a later feasibility phase. The autonomous browser simulation has no fixed seamless loop duration to copy directly.
